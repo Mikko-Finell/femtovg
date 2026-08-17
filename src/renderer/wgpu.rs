@@ -715,9 +715,9 @@ impl Renderer for WGPURenderer {
 
         let command_buffer = encoder.finish();
 
-        self.pipeline_cache
-            .borrow_mut()
-            .retain(|_, cached_pipeline| std::mem::replace(&mut cached_pipeline.accessed, false));
+        for cached_pipeline in self.pipeline_cache.borrow_mut().values_mut() {
+            cached_pipeline.accessed = false;
+        }
 
         Some(command_buffer)
     }
